@@ -1,0 +1,52 @@
+<html>
+<body>
+
+<select onchange="f(this.value)">
+<option value="">Select Book</option>
+<option value="Java">Java</option>
+<option value="PHP">PHP</option>
+</select>
+
+<div id="d"></div>
+
+<script>
+function f(t)
+{
+    var x = new XMLHttpRequest();
+
+    x.onreadystatechange = function()
+    {
+        if(x.readyState==4 && x.status==200)
+        {
+            var xml = x.responseXML;
+            var b = xml.getElementsByTagName("book");
+            var out="";
+
+            for(var i=0;i<b.length;i++)
+            {
+                var title = b[i].getElementsByTagName("title")[0].childNodes[0].nodeValue;
+
+                if(title==t)
+                {
+                    var a = b[i].getElementsByTagName("author")[0].childNodes[0].nodeValue;
+                    var y = b[i].getElementsByTagName("year")[0].childNodes[0].nodeValue;
+                    var p = b[i].getElementsByTagName("price")[0].childNodes[0].nodeValue;
+
+                    out += "Title: "+title+"<br>";
+                    out += "Author: "+a+"<br>";
+                    out += "Year: "+y+"<br>";
+                    out += "Price: "+p;
+                }
+            }
+
+            document.getElementById("d").innerHTML = out;
+        }
+    };
+
+    x.open("GET","books.xml",true);
+    x.send();
+}
+</script>
+
+</body>
+</html>
